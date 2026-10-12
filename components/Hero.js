@@ -4,8 +4,8 @@ import Image from "next/image";
 
 export default function Hero() {
   const quickStats = [
-    { number: "6+", label: "Projects shipped" },
-    { number: "4+", label: "Years building" },
+    { number: "5", label: "Featured projects" },
+    { number: "2+", label: "Years building" },
     { number: "10+", label: "Core tools" },
   ];
 
@@ -33,10 +33,10 @@ export default function Hero() {
               I build things for the web.
             </h4>
             <p className="mt-8 max-w-2xl text-base leading-8 text-slate-300/75 sm:text-lg">
-              I'm a software engineer focused on building clear, reliable digital experiences. I work across frontend, backend, and AI to turn practical ideas into polished products.
+              I&apos;m a Full-Stack Developer with 2 years of experience building web applications, AI-powered solutions, and software systems for businesses, schools, and public-sector organizations.
             </p>
             <p className="mt-4 max-w-2xl text-sm uppercase tracking-[0.28em] text-slate-300/50">
-              Full-stack developer, AI Automation builder, and Udemy-certified Prompt Engineer.
+              Next.js, ASP.NET Core, C#, Python, MySQL, PostgreSQL, and AI automation.
             </p>
 
             <div className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-center">

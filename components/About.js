@@ -10,13 +10,13 @@ export default function About() {
       name: 'Backend Development', 
       icon: '⚙️',
       description: 'Robust server-side solutions with Node.js, Express, Python, and ASP.NET Core MVC',
-      technologies: ['Node.js', 'Express', 'Python', 'Django', 'PHP', 'ASP.NET Core MVC']
+      technologies: ['Next.js', 'React', 'ASP.NET Core MVC', 'C#', 'Python']
     },
     { 
       name: 'Database Management', 
       icon: '🗄️',
       description: 'Efficient data storage and retrieval with various database systems',
-      technologies: ['MongoDB', 'PostgreSQL', 'MySQL']
+      technologies: ['MySQL', 'PostgreSQL']
     },
     { 
       name: 'AI Automation & Prompt Engineering', 
@@ -39,13 +39,13 @@ export default function About() {
             <h3 className="text-lg font-semibold text-slate-100">My Journey</h3>
             <div className="mt-6 space-y-5 text-slate-300/75 leading-8">
               <p>
-                I’m a full-stack software engineer and AI Automation builder who enjoys making complex ideas feel simple and dependable for the people using them.
+                I’m a Full-Stack Developer with 2 years of experience building practical web applications, AI-powered solutions, and software systems.
               </p>
               <p>
-                I’m also a Udemy-certified Prompt Engineer, and I use that skill to design smarter prompts and automation flows that improve how systems respond and work.
+                I build solutions for businesses, schools, and public-sector organizations using Next.js, ASP.NET Core MVC, C#, Python, MySQL, and PostgreSQL.
               </p>
               <p>
-                My work spans frontend interfaces, backend systems, and AI automation features, so I can shape a product from the first sketch to the final deployment.
+                My experience includes issue management, school management, child protection case management, email spam classification, and AI chatbot and automation workflows.
               </p>
               <p>
                 I care about structure, readability, and polish. The result should feel calm, useful, and easy to trust.
@@ -54,8 +54,8 @@ export default function About() {
 
             <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="rounded-2xl border border-sky-400/15 bg-sky-400/5 p-3 text-center">
-                <div className="font-mono text-lg text-sky-300">6+</div>
-                <div className="mt-1 text-sm text-slate-300/70">Projects</div>
+                <div className="font-mono text-lg text-sky-300">5</div>
+                <div className="mt-1 text-sm text-slate-300/70">Project areas</div>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/4 p-3 text-center">
                 <div className="font-mono text-lg text-slate-100">10+</div>

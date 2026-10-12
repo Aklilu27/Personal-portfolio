@@ -16,51 +16,41 @@ export default function Projects() {
       image: "/projects/spam.jpg",
       link: "https://spam-classifier-cmzr.onrender.com",
     },
-   
     {
-      title: "Audio Streaming Site",
+      title: "Issue Management System",
       date: "Fri, 14 November 2025",
       description:
-        "Modern audio streaming platform with real-time playback, user playlists, and an admin panel.",
-      tools: ["React", "Node.js", "MongoDB"],
-      image: "/projects/audio.jpg",
-      link: "https://react-audiostreamapp-1.onrender.com",
-    },
-    {
-      title: "TradinHub",
-      date: "Tue, 18 March 2025",
-      description:
-        "Trading community platform built for market discussions, shared insights, watchlists, and collaboration between traders.",
-      tools: ["Next.js", "ASP.NET Core MVC", "PostgreSQL"],
-      image: null,
+        "Full-stack system for reporting, categorizing, tracking, and resolving issues with role-based access and dashboard reporting.",
+      tools: ["ASP.NET Core MVC", "C#", "PostgreSQL"],
+      image: "/projects/blog.jpg",
       link: "#contact",
     },
     {
-      title: "Ticket Management System",
+      title: "School Management System",
       date: "Mon, 09 September 2025",
       description:
-        "Built a full-stack online ticket management system with authentication, role-based access control, ticket tracking, status updates, dashboard reporting, and issue categorization.",
-      tools: ["ASP.NET Core MVC",  "SQL Server"],
-      image: "/projects/blog.jpg",
-      link: "https://yourwebsite.com/ticket-management-system",
+        "Management platform for student records, school workflows, and administrative operations.",
+      tools: ["Next.js", "ASP.NET Core MVC", "MySQL"],
+      image: "/projects/library.jpg",
+      link: "https://github.com/Aklilu27/online-ticket-management-system",
     },
     {
-      title: "Nexuses International School",
+      title: "Child Protection Case Management System",
       date: "Tue, 12 November 2025",
       description:
-        "Built a school management platform to handle student records, class workflows, and admin operations with a clean and responsive dashboard.",
-      tools: ["Next.js", "ASP.NET Core", "SQL Server", "Bootstrap"],
-      image: "/projects/library.jpg",
-      link: "https://yourwebsite.com/nexuses-international-school",
-    },
-    {
-      title: "Child and Women Protection System",
-      date: "Wed, 02 July 2025",
-      description:
-        "Web-based system to manage cases related to child and women protection efficiently.",
-      tools: ["React", "Laravel", "MySQL"],
+        "Case management platform that helps organizations record, manage, and follow up on child protection cases.",
+      tools: ["Next.js", "ASP.NET Core MVC", "MySQL"],
       image: "/projects/child_dashboard.jpg",
       link: "https://perpetrators.et/",
+    },
+    {
+      title: "AI Chatbot and Automation Workflows",
+      date: "Wed, 02 July 2025",
+      description:
+        "AI-powered chatbot and workflow automations that help teams handle questions, tasks, and repetitive processes more efficiently.",
+      tools: ["Python", "AI Automation", "Prompt Engineering"],
+      image:  "/projects/child_dashboard.jpg",
+      link: "#contact",
     },
   ];
 

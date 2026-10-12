@@ -1,59 +1,53 @@
 type Project = {
   title: string;
-  date: string;
   description: string;
+  outcome: string;
   tools: string[];
-  link: string;
+  link?: string;
 };
 
 const projects: Project[] = [
   {
-    title: "Spam Classifier",
-    date: "Sat, 24 October 2025",
+    title: "Issue Management System",
     description:
-      "Machine learning system that accurately identifies and filters spam messages using NLP techniques.",
+      "A full-stack platform for reporting, categorizing, assigning, tracking, and resolving issues.",
+    outcome:
+      "Improves accountability with role-based access, status workflows, issue categorization, and dashboard reporting.",
+    tools: ["ASP.NET Core MVC", "C#", "PostgreSQL"],
+  },
+  {
+    title: "School Management System",
+    description:
+      "A practical management platform for student records, school workflows, and administrative operations.",
+    outcome:
+      "Provides a clear digital workspace for managing school information and day-to-day processes.",
+    tools: ["Next.js", "ASP.NET Core MVC", "MySQL"],
+  },
+  {
+    title: "Child Protection Case Management System",
+    description:
+      "A case management solution for recording, organizing, managing, and following up on child protection cases.",
+    outcome:
+      "Helps organizations keep case information structured and make follow-up work more reliable.",
+    tools: ["Next.js", "ASP.NET Core MVC", "MySQL"],
+    link: "https://perpetrators.et/",
+  },
+  {
+    title: "Email Spam Classifier",
+    description:
+      "A machine learning system that identifies and filters spam messages using natural language processing.",
+    outcome:
+      "Applies text preprocessing and classification techniques to support more reliable email filtering.",
     tools: ["Python", "TensorFlow", "Scikit-learn", "NLP"],
     link: "https://spam-classifier-cmzr.onrender.com",
   },
   {
-    title: "Audio Streaming Site",
-    date: "Fri, 14 November 2025",
+    title: "AI Chatbot and Automation Workflows",
     description:
-      "Modern audio streaming platform with real-time playback, user playlists, and an admin panel.",
-    tools: ["React", "Node.js", "MongoDB"],
-    link: "https://react-audiostreamapp-1.onrender.com",
-  },
-  {
-    title: "TradinHub",
-    date: "Tue, 18 March 2025",
-    description:
-      "Trading community platform built for market discussions, shared insights, watchlists, and collaboration between traders.",
-    tools: ["Next.js", "ASP.NET Core MVC", "PostgreSQL"],
-    link: "#contact",
-  },
-  {
-    title: "Ticket Management System",
-    date: "Mon, 09 September 2025",
-    description:
-      "Built a full-stack online ticket management system with authentication, role-based access control, ticket tracking, status updates, dashboard reporting, and issue categorization.",
-    tools: ["ASP.NET Core MVC", "SQL Server"],
-    link: "https://yourwebsite.com/ticket-management-system",
-  },
-  {
-    title: "Nexuses International School",
-    date: "Tue, 12 November 2025",
-    description:
-      "Built a school management platform to handle student records, class workflows, and admin operations with a clean and responsive dashboard.",
-    tools: ["Next.js", "ASP.NET Core", "SQL Server", "Bootstrap"],
-    link: "https://yourwebsite.com/nexuses-international-school",
-  },
-  {
-    title: "Child and Women Protection System",
-    date: "Wed, 02 July 2025",
-    description:
-      "Web-based system to manage cases related to child and women protection efficiently.",
-    tools: ["React", "Laravel", "MySQL"],
-    link: "https://perpetrators.et/",
+      "AI-powered chatbot and workflow automations designed for questions, repetitive tasks, and business processes.",
+    outcome:
+      "Reduces manual work and helps teams respond to requests more consistently.",
+    tools: ["Python", "AI Automation", "Prompt Engineering"],
   },
 ];
 
@@ -70,12 +64,15 @@ export async function GET() {
   const projectItems = projects
     .map(
       (project) => `
-        <article class="project-card">
-          <h3>${escapeHtml(project.title)}</h3>
-          <p class="meta">${escapeHtml(project.date)}</p>
+        <article class="project">
+          <div class="project-heading">
+            <h3>${escapeHtml(project.title)}</h3>
+            <span class="project-number">${String(projects.indexOf(project) + 1).padStart(2, "0")}</span>
+          </div>
           <p>${escapeHtml(project.description)}</p>
-          <p class="meta"><strong>Tools:</strong> ${project.tools.map(escapeHtml).join(", ")}</p>
-          <p class="meta"><strong>Link:</strong> ${escapeHtml(project.link)}</p>
+          <p class="outcome"><strong>Value:</strong> ${escapeHtml(project.outcome)}</p>
+          <p class="tools"><strong>Technologies:</strong> ${project.tools.map(escapeHtml).join(" · ")}</p>
+          ${project.link ? `<a class="project-link" href="${escapeHtml(project.link)}">${escapeHtml(project.link)}</a>` : ""}
         </article>
       `,
     )
@@ -86,159 +83,180 @@ export async function GET() {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Aklilu Abera Resume</title>
+    <title>Aklilu Abera | Full-Stack Developer Resume</title>
     <style>
       :root {
-        color-scheme: dark;
-        --bg: #07111f;
-        --panel: #0b1728;
-        --text: #e5eef9;
-        --muted: #9fb0c7;
-        --accent: #38bdf8;
-        --border: rgba(255, 255, 255, 0.12);
+        --ink: #152238;
+        --muted: #53647b;
+        --accent: #087ea4;
+        --accent-light: #e8f5f8;
+        --line: #cbd8e2;
+        --soft: #f5f8fa;
       }
-
       * { box-sizing: border-box; }
-
       body {
         margin: 0;
+        background: #e9eef2;
+        color: var(--ink);
         font-family: Arial, Helvetica, sans-serif;
-        background: radial-gradient(circle at top, rgba(56, 189, 248, 0.14), transparent 35%), var(--bg);
-        color: var(--text);
-        line-height: 1.6;
+        line-height: 1.55;
       }
-
       .page {
         max-width: 920px;
-        margin: 0 auto;
-        padding: 48px 24px 64px;
+        margin: 28px auto;
+        padding: 0 24px 40px;
       }
-
-      .hero,
-      .section {
-        border: 1px solid var(--border);
-        border-radius: 24px;
-        background: rgba(11, 23, 40, 0.92);
-        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+      .resume {
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid #b8c7d2;
+        box-shadow: 0 18px 55px rgba(21, 34, 56, .14);
       }
-
-      .hero {
-        padding: 28px;
+      header {
+        position: relative;
+        padding: 42px 46px 36px;
+        color: #fff;
+        background: linear-gradient(120deg, #10243b, #0a6580);
+        border-bottom: 7px solid #4ec4d8;
       }
-
-      .section {
-        margin-top: 28px;
-        padding: 24px;
-        background: rgba(11, 23, 40, 0.72);
+      header:after {
+        content: "";
+        position: absolute;
+        right: 46px;
+        bottom: 22px;
+        width: 100px;
+        height: 100px;
+        border: 1px solid rgba(255,255,255,.22);
+        border-radius: 50%;
       }
-
-      .eyebrow {
-        text-transform: uppercase;
-        letter-spacing: 0.28em;
-        font-size: 12px;
-        color: var(--accent);
+      .name { margin: 0; font-size: 38px; letter-spacing: .04em; }
+      .role { margin: 8px 0 18px; color: #bcebf2; font-size: 17px; font-weight: bold; letter-spacing: .08em; text-transform: uppercase; }
+      .tagline { max-width: 650px; margin: 0; color: #e8f7fa; font-size: 15px; }
+      .contact-bar {
+        display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px;
+        color: #fff; font-size: 13px;
       }
-
-      h1, h2, h3, p { margin: 0; }
-
-      h1 {
-        font-size: clamp(2rem, 4vw, 3.3rem);
-        line-height: 1.05;
+      .contact-bar a { color: #fff; text-decoration: none; }
+      main { display: grid; grid-template-columns: 1fr 2fr; }
+      aside { padding: 30px 26px; background: var(--soft); border-right: 1px solid var(--line); }
+      .content { padding: 30px 34px; }
+      .section { margin-bottom: 28px; }
+      .section:last-child { margin-bottom: 0; }
+      h2 {
+        margin: 0 0 13px; padding-bottom: 8px; border-bottom: 2px solid var(--accent);
+        color: var(--accent); font-size: 14px; letter-spacing: .14em; text-transform: uppercase;
       }
-
-      .lead { max-width: 72ch; color: var(--muted); }
-
-      .section h2 { margin-bottom: 12px; font-size: 1.2rem; }
-
-      .grid { display: grid; gap: 14px; }
-
-      .project-card {
-        padding: 18px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 16px;
-        background: rgba(255, 255, 255, 0.03);
+      h3 { margin: 0; color: var(--ink); font-size: 16px; }
+      p { margin: 0 0 10px; font-size: 13px; }
+      .intro { font-size: 14px; }
+      .list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+      .list li { margin-bottom: 8px; }
+      .skills { display: flex; flex-wrap: wrap; gap: 7px; }
+      .skill { padding: 5px 9px; border: 1px solid #b8d6df; border-radius: 3px; background: #fff; color: var(--ink); font-size: 12px; }
+      .project { margin-bottom: 15px; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--accent); background: #fff; }
+      .project-heading { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 5px; }
+      .project-number { color: var(--accent); font-size: 12px; font-weight: bold; }
+      .outcome { color: var(--muted); }
+      .tools { margin-bottom: 0; color: var(--accent); font-size: 12px; }
+      .project-link { display: block; margin-top: 5px; color: var(--accent); font-size: 11px; word-break: break-all; }
+      .service { margin-bottom: 12px; padding: 10px 12px; border: 1px solid var(--line); background: #fff; }
+      .service strong { display: block; margin-bottom: 2px; font-size: 13px; }
+      .service span { color: var(--muted); font-size: 12px; }
+      footer { padding: 18px 46px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; text-align: center; }
+      @media print {
+        body { background: #fff; }
+        .page { margin: 0; padding: 0; }
+        .resume { border: 0; box-shadow: none; }
+        header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       }
-
-      .project-card h3 { font-size: 1.05rem; margin-bottom: 4px; }
-
-      .meta { color: var(--muted); font-size: 0.94rem; margin-top: 6px; }
-
-      ul { margin: 0; padding-left: 18px; color: var(--muted); }
-
-      li + li { margin-top: 8px; }
-
-      .skills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-
-      .chip {
-        padding: 8px 12px;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        background: rgba(255, 255, 255, 0.04);
-        color: var(--text);
-        font-size: 0.92rem;
-      }
-
-      @media (max-width: 640px) {
-        .page { padding: 24px 16px 48px; }
-        .hero, .section { padding: 20px; }
+      @media (max-width: 680px) {
+        .page { margin: 0; padding: 0; }
+        header { padding: 30px 24px; }
+        .name { font-size: 30px; }
+        main { display: block; }
+        aside { border-right: 0; border-bottom: 1px solid var(--line); }
+        .content { padding: 26px 24px; }
+        footer { padding: 18px 24px; }
       }
     </style>
   </head>
   <body>
-    <main class="page">
-      <section class="hero">
-        <p class="eyebrow">Aklilu Abera</p>
-        <div style="margin-top: 14px;">
-          <h1>Full-stack software engineer and AI automation builder.</h1>
-          <p class="lead" style="margin-top: 12px;">
-            I build clear, reliable digital experiences across frontend, backend, and AI.
-            This CV includes every project currently featured in my portfolio, including TradinHub.
-          </p>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2>Core Skills</h2>
-        <div class="skills">
-          <span class="chip">React</span>
-          <span class="chip">Next.js</span>
-          <span class="chip">Node.js</span>
-          <span class="chip">ASP.NET Core MVC</span>
-          <span class="chip">Python</span>
-          <span class="chip">MongoDB</span>
-          <span class="chip">MySQL</span>
-          <span class="chip">SQL Server</span>
-          <span class="chip">TensorFlow</span>
-          <span class="chip">Scikit-learn</span>
-          <span class="chip">NLP</span>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2>Projects</h2>
-        <div class="grid" style="margin-top: 12px;">${projectItems}</div>
-      </section>
-
-      <section class="section">
-        <h2>Summary</h2>
-        <ul>
-          <li>Full-stack developer focused on practical, polished products.</li>
-          <li>AI automation builder with experience in prompt engineering and NLP workflows.</li>
-          <li>Portfolio now reflects the complete project set, including TradinHub and the existing production work.</li>
-        </ul>
-      </section>
-    </main>
+    <div class="page">
+      <div class="resume">
+        <header>
+          <h1 class="name">Aklilu Abera</h1>
+          <p class="role">Full-Stack Developer · AI Automation Builder</p>
+          <p class="tagline">Building practical web applications, AI-powered solutions, and reliable software systems for businesses, schools, and public-sector organizations.</p>
+          <div class="contact-bar">
+            <a href="mailto:akililuabera44@gmail.com">akililuabera44@gmail.com</a>
+            <a href="tel:+251909630346">+251 909 630346</a>
+            <span>ArbaMinch, Ethiopia</span>
+            <a href="https://www.upwork.com/freelancers/~01ef05b09a4e009492">Upwork</a>
+            <a href="https://github.com/Aklilu27/">GitHub</a>
+            <a href="https://www.linkedin.com/in/akliluabera/">LinkedIn</a>
+          </div>
+        </header>
+        <main>
+          <aside>
+            <section class="section">
+              <h2>Profile</h2>
+              <p class="intro">Full-Stack Developer with 2 years of experience delivering maintainable applications across frontend, backend, databases, and AI automation.</p>
+              <p class="intro">I focus on clear communication, clean code, responsive interfaces, and dependable solutions that meet real business requirements.</p>
+            </section>
+            <section class="section">
+              <h2>Technical Stack</h2>
+              <div class="skills">
+                ${["Next.js", "React", "JavaScript", "ASP.NET Core MVC", "C#", "Python", "MySQL", "PostgreSQL", "TensorFlow", "Scikit-learn", "NLP", "AI Automation", "Prompt Engineering", "Responsive UI"].map((skill) => `<span class="skill">${skill}</span>`).join("")}
+              </div>
+            </section>
+            <section class="section">
+              <h2>What I Can Help With</h2>
+              ${[
+                ["Full-Stack Development", "End-to-end web applications from UI to database."],
+                ["ASP.NET Core & APIs", "MVC applications, backend services, and integrations."],
+                ["Next.js & React", "Responsive, accessible, and polished user interfaces."],
+                ["AI Automation", "Chatbots, workflow automation, and productivity solutions."],
+                ["Python & Machine Learning", "Scripting, NLP, classification, and automation."],
+                ["Maintenance & Improvements", "Bug fixing, refactoring, and system enhancements."],
+              ].map(([title, description]) => `<div class="service"><strong>${title}</strong><span>${description}</span></div>`).join("")}
+            </section>
+          </aside>
+          <div class="content">
+            <section class="section">
+              <h2>Professional Summary</h2>
+              <p class="intro">I currently work as a Full-Stack Developer, creating practical digital solutions for organizations with different operational needs. My work combines modern frontend development, robust backend systems, relational database design, and AI-powered automation.</p>
+              <p class="intro">I can take an idea from requirements and interface design through implementation, testing, deployment, and ongoing improvement. I value maintainability, usability, and reliable communication throughout the project.</p>
+            </section>
+            <section class="section">
+              <h2>Selected Project Experience</h2>
+              ${projectItems}
+            </section>
+            <section class="section">
+              <h2>Working Approach</h2>
+              <ul class="list">
+                <li>Understand the business goal and turn requirements into a clear implementation plan.</li>
+                <li>Build responsive, user-friendly interfaces that work well across screen sizes.</li>
+                <li>Design structured backend logic and database integrations that are easy to maintain.</li>
+                <li>Communicate progress clearly, respond to feedback, and deliver reliable improvements.</li>
+              </ul>
+            </section>
+            <section class="section">
+              <h2>Let's Work Together</h2>
+              <p class="intro">Have a web application, automation idea, AI chatbot, or existing system that needs improvement? I’m available to discuss your requirements and turn your ideas into working software.</p>
+              <p><strong>Contact:</strong> <a class="project-link" href="mailto:akililuabera44@gmail.com">akililuabera44@gmail.com</a></p>
+            </section>
+          </div>
+        </main>
+        <footer>Thank you for reviewing my profile · Aklilu Abera · Full-Stack Developer &amp; AI Automation Builder</footer>
+      </div>
+    </div>
   </body>
 </html>`;
 
   return new Response(html, {
     headers: {
-      "Content-Type": "application/octet-stream",
-      "Content-Disposition": 'attachment; filename="Aklilu-Abera-Resume.docx"',
+      "Content-Type": "application/msword",
+      "Content-Disposition": 'attachment; filename="Aklilu-Abera-Resume.doc"',
       "Cache-Control": "public, max-age=3600",
       "X-Content-Type-Options": "nosniff",
     },

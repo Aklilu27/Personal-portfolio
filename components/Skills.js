@@ -1,26 +1,24 @@
 export default function Skills() {
   const technicalSkills = [
-    { name: 'JavaScript/TypeScript', level: 90 },
+    { name: 'C#', level: 82 },
     { name: 'Python', level: 88 },
-    { name: 'ASP.NET Core MVC', level: 72 },
+    { name: 'ASP.NET Core MVC', level: 82 },
     { name: 'React/Next.js', level: 85 },
-    { name: 'Node.js/Express', level: 82 },
-    { name: 'HTML5/CSS3', level: 95 },
-    { name: 'Laravel', level: 78 },
+    { name: 'JavaScript/TypeScript', level: 85 },
+    { name: 'HTML5/CSS3', level: 90 },
     { name: 'Machine Learning', level: 80 },
-    { name: 'Prompt Engineering', level: 76 },
+    { name: 'AI Automation', level: 80 },
     { name: 'Natural Language Processing', level: 75 }
   ];
 
   const databases = [
-    { name: 'MongoDB', level: 85 },
-    { name: 'PostgreSQL', level: 80 },
-    { name: 'MySQL', level: 75 }
+    { name: 'PostgreSQL', level: 85 },
+    { name: 'MySQL', level: 85 }
   ];
 
   const frameworks = [
-    'Next.js', 'React', 'Express.js', 'Django', 'ASP.NET Core MVC', 'Tailwind CSS',
-    'TensorFlow', 'PyTorch', 'Scikit-learn', 'Pandas', 'NumPy', 'n8n'
+    'Next.js', 'React', 'ASP.NET Core MVC', 'Tailwind CSS',
+    'TensorFlow', 'Scikit-learn', 'Pandas', 'NumPy', 'n8n'
   ];
 
   return (

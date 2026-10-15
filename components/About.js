@@ -1,30 +1,30 @@
+import { Bot, Code2, Database, Settings } from "lucide-react";
+
 export default function About() {
   const expertiseAreas = [
     { 
       name: 'Frontend Development', 
-      icon: '💻',
       description: 'Modern web applications with React, Next.js, and responsive design',
       technologies: ['React', 'Next.js', 'HTML5', 'CSS3', 'JavaScript']
     },
     { 
       name: 'Backend Development', 
-      icon: '⚙️',
       description: 'Robust server-side solutions with Node.js, Express, Python, and ASP.NET Core MVC',
       technologies: ['Next.js', 'React', 'ASP.NET Core MVC', 'C#', 'Python']
     },
     { 
       name: 'Database Management', 
-      icon: '🗄️',
       description: 'Efficient data storage and retrieval with various database systems',
       technologies: ['MySQL', 'PostgreSQL']
     },
     { 
       name: 'AI Automation & Prompt Engineering', 
-      icon: '🤖',
       description: 'Automation-focused intelligent systems for workflows, analysis, productivity, and prompt design',
       technologies: ['Python', 'TensorFlow', 'Scikit-learn', 'NLP', 'Automation', 'Prompt Engineering', 'n8n']
     }
   ];
+
+  const icons = [Code2, Settings, Database, Bot];
 
   return (
     <section id="about" className="py-24">
@@ -45,7 +45,7 @@ export default function About() {
                 I build solutions for businesses, schools, and public-sector organizations using Next.js, ASP.NET Core MVC, C#, Python, MySQL, and PostgreSQL.
               </p>
               <p>
-                My experience includes issue management, school management, child protection case management, email spam classification, and AI chatbot and automation workflows.
+                My experience includes issue management, school management, child protection case management, email spam classification, and AI workflow automation.
               </p>
               <p>
                 I care about structure, readability, and polish. The result should feel calm, useful, and easy to trust.
@@ -54,7 +54,7 @@ export default function About() {
 
             <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="rounded-2xl border border-sky-400/15 bg-sky-400/5 p-3 text-center">
-                <div className="font-mono text-lg text-sky-300">5</div>
+                <div className="font-mono text-lg text-sky-300">4</div>
                 <div className="mt-1 text-sm text-slate-300/70">Project areas</div>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/4 p-3 text-center">
@@ -69,7 +69,9 @@ export default function About() {
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:auto-rows-fr">
-            {expertiseAreas.map((area, index) => (
+            {expertiseAreas.map((area, index) => {
+              const Icon = icons[index];
+              return (
               <div 
                 key={index} 
                 className="group flex h-full flex-col rounded-2xl border border-white/10 bg-[#0b1728] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/30 hover:bg-[#0f1d33]"
@@ -77,7 +79,7 @@ export default function About() {
                 <div className="flex h-full flex-col">
                     <div className="mb-3 flex min-h-[60px] items-start space-x-3">
                     <div className="flex-shrink-0 text-2xl transition-transform duration-300 group-hover:scale-110">
-                      {area.icon}
+                      <Icon aria-hidden="true" size={28} strokeWidth={1.8} />
                     </div>
                     <h4 className="text-xl font-semibold text-slate-100">{area.name}</h4>
                   </div>
@@ -98,7 +100,8 @@ export default function About() {
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { CircleCheck, CircleX } from 'lucide-react'
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -218,12 +219,12 @@ export default function Contact() {
                 {/* Status Messages */}
                 {submitStatus === 'success' && (
                   <div className="rounded-lg border border-emerald-400/30 bg-emerald-400/10 p-4 text-center text-emerald-200">
-                    ✅ Thank you! Your message has been sent successfully. I'll get back to you soon.
+                    <span className="inline-flex items-center justify-center gap-2"><CircleCheck aria-hidden="true" size={18} />Thank you! Your message has been sent successfully. I'll get back to you soon.</span>
                   </div>
                 )}
                 {submitStatus === 'error' && (
                   <div className="rounded-lg border border-rose-400/30 bg-rose-400/10 p-4 text-center text-rose-200">
-                    ❌ There was an error sending your message. Please try again or contact me directly.
+                    <span className="inline-flex items-center justify-center gap-2"><CircleX aria-hidden="true" size={18} />There was an error sending your message. Please try again or contact me directly.</span>
                   </div>
                 )}
               </form>

@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export default function Hero() {
   const quickStats = [
-    { number: "5", label: "Featured projects" },
+    { number: "4", label: "Featured projects" },
     { number: "2+", label: "Years building" },
     { number: "10+", label: "Core tools" },
   ];
@@ -47,10 +47,12 @@ export default function Hero() {
                 Check out my work
               </a>
               <a
-                href="/api/resume"
+                href="https://drive.google.com/file/d/1Czq2CjuoGhkSmJls7JyKrRNhRLfflL5m/view"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/5 px-7 py-3 text-sm font-medium text-slate-200 transition-colors hover:border-white/30 hover:bg-white/10"
               >
-                Download Resume
+                View Resume
               </a>
              
             </div>

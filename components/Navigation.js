@@ -1,5 +1,19 @@
 "use client";
-import { useState, useEffect } from "react";
+
+import { useCallback, useEffect, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+
+const RESUME_URL =
+  "https://drive.google.com/file/d/1Czq2CjuoGhkSmJls7JyKrRNhRLfflL5m/view";
+
+const navItems = [
+  { label: "About", href: "#about", section: "about" },
+  { label: "Skills", href: "#skills", section: "skills" },
+  { label: "Work", href: "#projects", section: "projects" },
+  { label: "Contact", href: "#contact", section: "contact" },
+];
+
+const sectionIds = ["home", "about", "skills", "projects", "contact"];
 
 export default function Navigation() {
   const [activeSection, setActiveSection] = useState("home");
@@ -7,130 +21,153 @@ export default function Navigation() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ["home", "about", "skills", "projects", "contact"];
-      const scrollPosition = window.scrollY + 100;
+      const marker = window.scrollY + 180;
+      const pageBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 8;
 
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (
-          element &&
-          scrollPosition >= element.offsetTop &&
-          scrollPosition < element.offsetTop + element.offsetHeight
-        ) {
-          setActiveSection(section);
-          break;
+      if (pageBottom) {
+        setActiveSection("contact");
+        return;
+      }
+
+      let current = "home";
+      for (const id of sectionIds) {
+        const element = document.getElementById(id);
+        if (element && marker >= element.offsetTop) {
+          current = id;
         }
       }
+      setActiveSection(current);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navItems = [
-    { label: "About", href: "#about", section: "about", number: "01" },
-    { label: "Skills", href: "#skills", section: "skills", number: "02" },
-    { label: "Work", href: "#projects", section: "projects", number: "03" },
-    { label: "Contact", href: "#contact", section: "contact", number: "04" },
-  ];
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const handleKey = (event) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    };
+    const handleResize = () => {
+      if (window.innerWidth >= 768) setIsMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", handleKey);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("keydown", handleKey);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [isMenuOpen]);
+
+  const closeMenu = useCallback(() => setIsMenuOpen(false), []);
 
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#07111f]/85 backdrop-blur-xl">
-      <div className="section-shell flex items-center justify-between py-4">
-        <a
-          href="#home"
-          className="flex items-center gap-3 text-sm font-semibold tracking-[0.25em] text-slate-100"
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <div className="mx-auto max-w-[1240px]">
+        <nav
+          aria-label="Primary"
+          className="flex h-[60px] items-center justify-between rounded-2xl border border-white/10 bg-[#070b13]/85 px-3 pl-4 shadow-[0_18px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:rounded-full sm:px-4 sm:pl-5"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-sky-400/70 text-sky-300 shadow-[0_0_0_1px_rgba(56,189,248,0.12)]">
-            A
-          </span>
-          <span className="hidden sm:block">AKLILU ABERA</span>
-        </a>
+          <a
+            href="#home"
+            className="group flex items-center gap-3"
+            aria-label="Aklilu Abera — back to top"
+          >
+            <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[#c7f35a] text-base font-bold text-[#0a1204] transition-transform duration-300 group-hover:-rotate-6">
+              A
+              <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#070b13] bg-[#f3f5ee]" />
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="text-sm font-semibold tracking-[-0.01em] text-[#f3f5ee]">
+                Aklilu Abera
+              </span>
+              <span className="mt-1 hidden font-mono text-[9px] uppercase tracking-[0.2em] text-[#98a2b8] sm:block">
+                Full-stack developer
+              </span>
+            </span>
+          </a>
 
-        <div className="flex items-center gap-4">
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden items-center gap-1 md:flex">
             {navItems.map((item) => (
               <a
-                key={item.label}
+                key={item.section}
                 href={item.href}
-                className={`text-sm tracking-wide transition-colors duration-300 ${
-                  activeSection === item.section
-                    ? "text-sky-300"
-                    : "text-slate-300/70 hover:text-slate-100"
+                aria-current={activeSection === item.section ? "page" : undefined}
+                className={`nav-link ${
+                  activeSection === item.section ? "nav-link-active" : ""
                 }`}
               >
-                <span className="mr-2 font-mono text-sky-300/80">{item.number}.</span>
                 {item.label}
               </a>
             ))}
-            <a
-              href="https://drive.google.com/file/d/1Czq2CjuoGhkSmJls7JyKrRNhRLfflL5m/view"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-md border border-sky-400/60 px-4 py-2 text-sm font-medium text-sky-200 transition-colors hover:border-sky-300 hover:bg-sky-400/10"
-            >
-              Resume
-            </a>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button className="md:hidden text-slate-300 focus:outline-none" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              {isMenuOpen ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              )}
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      {isMenuOpen && (
-        <div className="md:hidden border-b border-white/10 bg-[#07111f] px-6 py-4">
-          {navItems.map((item) => (
+          <div className="flex items-center gap-2">
             <a
-              key={item.label}
-              href={item.href}
-              className={`block py-2 text-sm tracking-wide transition-colors duration-300 ${
-                activeSection === item.section
-                  ? "text-sky-300"
-                  : "text-slate-300/70 hover:text-slate-100"
-              }`}
-              onClick={() => setIsMenuOpen(false)}
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-4 py-2 text-sm font-medium text-[#f3f5ee] transition-colors duration-200 hover:border-[#c7f35a]/50 hover:text-[#c7f35a] sm:inline-flex"
             >
-              <span className="mr-2 font-mono text-sky-300/80">{item.number}.</span>
-              {item.label}
+              Résumé
+              <ArrowUpRight aria-hidden="true" size={15} />
             </a>
-          ))}
-          <a
-            href="https://drive.google.com/file/d/1Czq2CjuoGhkSmJls7JyKrRNhRLfflL5m/view"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-flex rounded-md border border-sky-400/60 px-4 py-2 text-sm font-medium text-sky-200"
-            onClick={() => setIsMenuOpen(false)}
+
+            <button
+              type="button"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-[#f3f5ee] transition-colors hover:bg-white/10 md:hidden"
+              aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setIsMenuOpen((open) => !open)}
+            >
+              {isMenuOpen ? <X size={19} /> : <Menu size={19} />}
+            </button>
+          </div>
+        </nav>
+
+        {isMenuOpen && (
+          <div
+            id="mobile-menu"
+            className="reveal mt-2 rounded-2xl border border-white/10 bg-[#080d17] p-3 shadow-2xl md:hidden"
           >
-            Resume
-          </a>
-        </div>
-      )}
-    </nav>
+            <div className="flex flex-col">
+              {navItems.map((item, index) => (
+                <a
+                  key={item.section}
+                  href={item.href}
+                  onClick={closeMenu}
+                  className={`flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-medium transition-colors ${
+                    activeSection === item.section
+                      ? "bg-[#c7f35a]/10 text-[#c7f35a]"
+                      : "text-[#c4ccda] hover:bg-white/[0.05] hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                  <span className="font-mono text-[10px] text-[#647086]">
+                    0{index + 1}
+                  </span>
+                </a>
+              ))}
+            </div>
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+              className="btn btn-primary mt-3 w-full"
+            >
+              View Résumé
+              <ArrowUpRight aria-hidden="true" size={16} />
+            </a>
+          </div>
+        )}
+      </div>
+    </header>
   );
 }

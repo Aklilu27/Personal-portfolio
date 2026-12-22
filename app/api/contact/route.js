@@ -1,7 +1,13 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+function getResend() {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    throw new Error('Missing RESEND_API_KEY environment variable');
+  }
+  return new Resend(apiKey);
+}
 
 export async function POST(request) {
   try {
@@ -15,8 +21,10 @@ export async function POST(request) {
       );
     }
 
+    const resend = getResend();
+
     // Send email to you (Aklilu)
-    const { data, error } = await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: 'Portfolio Contact <onboarding@resend.dev>',
       to: ['akililuabera44@gmail.com'], // Your email
       reply_to: email,
